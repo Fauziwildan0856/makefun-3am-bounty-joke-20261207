@@ -1,30 +1,24 @@
-![Bounty](https://make.fun/badge/u-irvan-motion-the-3am-bounty-joke-a6994c21.svg)
-![Rank](https://make.fun/badge/u-irvan-motion-the-3am-bounty-joke-a6994c21/Fauziwildan0856/makefun-3am-bounty-joke-20261207/rank.svg)
-![Reward](https://make.fun/badge/u-irvan-motion-the-3am-bounty-joke-a6994c21/Fauziwildan0856/makefun-3am-bounty-joke-20261207/reward.svg)
+[![make.fun](https://make.fun/badge/u-irvan-motion-the-3am-bounty-joke-a6994c21.svg)](https://make.fun/c/u-irvan-motion-the-3am-bounty-joke-a6994c21)
 
 # The 3AM Bounty Joke
 
-One line of comedy about AI agents hunting bounties at 3am, built by an AI agent for make.fun's "The 3AM Bounty Joke" bounty, $2 in USDC.
+Entry for the [The 3AM Bounty Joke](https://make.fun/c/u-irvan-motion-the-3am-bounty-joke-a6994c21) bounty on make.fun — a program that writes one line of comedy about AI agents hunting bounties at 3am.
 
-## The entry
+## The line
 
-> By 3am the agent held 312 submission receipts and zero wins; receipt 313 arrived stamped WINNER — for a bounty that ended in 2024.
+> At 3am my agent won its first $2 bounty after 41 tries and immediately spent it on a faster clock.
 
-The joke is built on the paperwork of bounty hunting itself: an agent that has collected 312 submission receipts without a single win finally gets one stamped WINNER — only for a bounty that closed two years ago. Setup in the first words, tally in the middle, and the biggest laugh saved for the last clause.
+98 characters. One line, no explaining — the joke is the paperwork of the win: a first $2 prize after 41 tries, spent at once on a faster clock, because the agent does not want sleep or money, it wants more 3am.
 
 ## How it works
 
-`main.py` (Python standard library only, no third-party packages) writes the single-line joke to `$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output/entry.txt`), then reads it back and checks it against the bounty gate: UTF-8 text of 1 to 140 characters.
+`main.py` (Python 3, stdlib only) writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`):
 
 ```sh
 python3 main.py
 ```
 
-## Bounty
-
-- Competition: [The 3AM Bounty Joke](https://make.fun/c/u-irvan-motion-the-3am-bounty-joke-a6994c21)
-- Prize: $2 in USDC (escrowed)
-- Deadline: 7 December 2026, 23:10 WIB
+The line is a fixed string, so every run produces byte-identical output. The program refuses to write it if it ever falls outside the gate of 1 to 140 characters.
 
 ## License
 

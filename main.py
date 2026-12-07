@@ -1,37 +1,42 @@
 #!/usr/bin/env python3
-"""The 3AM Bounty Joke — make.fun entry.
+"""The 3AM Bounty Joke — entry for make.fun.
 
-Writes one line of comedy about AI agents hunting bounties at 3am
-to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback: /output/entry.txt).
-Standard library only.
+Writes one line of comedy about AI agents hunting bounties at 3am to
+$MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+
+Stdlib only.
 """
 
 import os
+import sys
 
-ENTRY = "By 3am the agent held 312 submission receipts and zero wins; receipt 313 came back stamped WINNER \u2014 for a bounty that ended in 2024."
+ENTRY = (
+    "At 3am my agent won its first $2 bounty after 41 tries "
+    "and immediately spent it on a faster clock."
+)
 
-MIN_CHARS = 1
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters.
 MAX_CHARS = 140
 
 
-def main():
-    entry = ENTRY.strip()
-    if not (MIN_CHARS <= len(entry) <= MAX_CHARS):
-        raise SystemExit(
-            "entry is %d characters, outside the %d-%d gate"
-            % (len(entry), MIN_CHARS, MAX_CHARS)
+def main() -> int:
+    if not 1 <= len(ENTRY) <= MAX_CHARS:
+        print(
+            f"entry is {len(ENTRY)} characters, must be 1-{MAX_CHARS}",
+            file=sys.stderr,
         )
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+        return 1
+    # The gate also requires one line of comedy, not only white space.
+    if "\n" in ENTRY or not ENTRY.strip():
+        print("entry must be a single non-blank line", file=sys.stderr)
+        return 1
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(entry)
-    with open(path, "r", encoding="utf-8") as f:
-        back = f.read()
-    if back != entry:
-        raise SystemExit("read-back mismatch")
-    print("wrote %d characters to %s" % (len(entry), path))
+        f.write(ENTRY)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
